@@ -5,8 +5,15 @@
 [![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
 [![Code style: black](https://img.shields.io/badge/python%20code%20style-black-000000.svg)](https://github.com/psf/black)
 [![R code style: Air](https://img.shields.io/badge/R%20code%20style-Air-4B8BBE.svg)](https://posit-dev.github.io/air/)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.17698456-1682D4.svg)](https://doi.org/10.5281/zenodo.17698456)
 
 A Snakemake workflow for EM-seq / bisulfite sequencing (WGBS) data analysis. Starting from FASTQ files, it performs read trimming, alignment with Bismark, methylation extraction, QC, and downstream analysis including CpG methylation visualisation and optional DMR calling.
+
+## Citation
+
+If you use this code or data, please cite:
+
+> Bona, N., Wit, N., Williamson, J. C., Gui, Y., Li, H., Hagelkruys, A., Penninger, J. M., Crossan, G. P., McKenzie, A. N. J., Czech Nicholson, B., & Lehner, P. J. (2026). MORC2A safeguards male germline development by promoting CpG methylation and H3K9me3 at young retrotransposons. *Nature Communications*. https://doi.org/10.1038/s41467-026-80301-5
 
 ## Installation
 
