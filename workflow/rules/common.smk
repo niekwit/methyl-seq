@@ -62,6 +62,8 @@ def targets():
             [
                 "results/dmrs/hypomethylated_DMRs_annotated.tab",
                 "results/dmrs/hypermethylated_DMRs_annotated.tab",
+                "results/dmrs/hypomethylated_DMRs_merged.bed",
+                "results/dmrs/hypermethylated_DMRs_merged.bed",
                 "results/plots/dmrs/DMR_distance_to_TSS.pdf",
                 "results/plots/dmrs/DMR_genomic_distribution.pdf",
                 "results/plots/dmrs/DMR_volcano.pdf",

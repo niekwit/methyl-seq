@@ -139,7 +139,7 @@ DMR:
 
 #### DMR analysis
 
-Optional (`DMR:run: True`); uses [methylKit](https://bioconductor.org/packages/methylKit/) to tile the genome into `tile_size`-bp windows (stepping by `step_size`, so overlapping tiles are possible if `step_size < tile_size`), keep only tiles with at least `min_per_group` samples covered in both groups, and test each tile for a methylation difference between `reference_condition`'s samples and every other sample pooled together as the comparison group (a single binary comparison, not one comparison per non-reference condition — relevant if `samples.csv` has more than two conditions). A tile is called a significant DMR if its absolute methylation difference exceeds `difference_threshold` (percentage points) and its q-value is below `qvalue_threshold`. Produces `hypermethylated_DMRs.bed`/`hypomethylated_DMRs.bed` (and `..._annotated.tab`, with nearest-gene/genomic-feature annotation via ChIPseeker) under `results/dmrs/`, plus `DMR_volcano.pdf`, `DMR_genomic_distribution.pdf`, and `DMR_distance_to_TSS.pdf` under `results/plots/dmrs/`.
+Optional (`DMR:run: True`); uses [methylKit](https://bioconductor.org/packages/methylKit/) to tile the genome into `tile_size`-bp windows (stepping by `step_size`, so overlapping tiles are possible if `step_size < tile_size`), keep only tiles with at least `min_per_group` samples covered in both groups, and test each tile for a methylation difference between `reference_condition`'s samples and every other sample pooled together as the comparison group (a single binary comparison, not one comparison per non-reference condition — relevant if `samples.csv` has more than two conditions). A tile is called a significant DMR if its absolute methylation difference exceeds `difference_threshold` (percentage points) and its q-value is below `qvalue_threshold`. Produces `hypermethylated_DMRs.bed`/`hypomethylated_DMRs.bed` (one line per significant tile, with stats), `hypermethylated_DMRs_merged.bed`/`hypomethylated_DMRs_merged.bed` (bookended or overlapping significant tiles of the same direction merged into single regions with `bedtools merge`, coordinates only) (and `..._annotated.tab`, with nearest-gene/genomic-feature annotation via ChIPseeker) under `results/dmrs/`, plus `DMR_volcano.pdf`, `DMR_genomic_distribution.pdf`, and `DMR_distance_to_TSS.pdf` under `results/plots/dmrs/`.
 
 Also produces a CpG methylation profile and heatmap centred on each DMR's midpoint (deepTools `computeMatrix reference-point` + `plotProfile`/`plotHeatmap`, one condition per line/row, run separately for hypo- and hypermethylated DMRs), controlled by a required `DMR:profile:` block:
 
@@ -338,6 +338,8 @@ results/
 └── dmrs/                            # Only produced if DMR.run: True
     ├── hypermethylated_DMRs.bed
     ├── hypomethylated_DMRs.bed
+    ├── hypermethylated_DMRs_merged.bed   # Contiguous/overlapping significant tiles merged into one region (no stats)
+    ├── hypomethylated_DMRs_merged.bed
     ├── hypermethylated_DMRs_annotated.tab
     ├── hypomethylated_DMRs_annotated.tab
     ├── all_methylation_tiles.rds

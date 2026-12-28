@@ -36,6 +36,31 @@ rule identify_dmrs:
         "../scripts/dmr.R"
 
 
+# Merge contiguous/overlapping DMR tiles into single regions (no stats)
+# -----------------------------------------------------
+rule merge_dmrs:
+    input:
+        hypo="results/dmrs/hypomethylated_DMRs.bed",
+        hyper="results/dmrs/hypermethylated_DMRs.bed",
+    output:
+        hypo="results/dmrs/hypomethylated_DMRs_merged.bed",
+        hyper="results/dmrs/hypermethylated_DMRs_merged.bed",
+    log:
+        "logs/dmrs/merge_dmrs.log",
+    threads: 1
+    resources:
+        runtime=15,
+        mem_mb=4000,
+    conda:
+        "../envs/deeptools.yaml"
+    shell:
+        # bedtools merge joins overlapping and bookended intervals by default;
+        # hyper and hypo are merged separately so they are never joined
+        "(sort -k1,1 -k2,2n {input.hypo} | bedtools merge -i - > {output.hypo} && "
+        "sort -k1,1 -k2,2n {input.hyper} | bedtools merge -i - > {output.hyper}) "
+        "2> {log}"
+
+
 # Annotate DMRs using ChIPseeker
 # -----------------------------------------------------
 rule annotate_dmrs:
