@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/niekwit/methyl-seq/compare/v0.6.0...v0.7.0) (2026-12-28)
+
+
+### Features
+
+* merge contiguous DMR tiles into single regions ([fc7e6cc](https://github.com/niekwit/methyl-seq/commit/fc7e6cc704a8554f011aa6e7019b4a0833af1e45))
+* merge contiguous DMR tiles into single regions ([eabd737](https://github.com/niekwit/methyl-seq/commit/eabd73789f2d0a9ba17797366f5b8cdb57b90ac3))
+
 ## [1.1.0](https://github.com/snakemake-workflows/snakemake-workflow-template/compare/v1.0.0...v1.1.0) (2025-07-29)
 
 
